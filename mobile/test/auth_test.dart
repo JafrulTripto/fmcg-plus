@@ -9,6 +9,12 @@ class _FailingOtpDriver extends MockOtpDriver {
       const SendOtpResult(provider: 'mock', message: 'gateway down', sent: false);
 }
 
+class _RealGatewayOtpDriver extends MockOtpDriver {
+  @override
+  Future<SendOtpResult> sendOtp(String phone, {String purpose = 'general'}) async =>
+      const SendOtpResult(provider: 'nishchit', message: 'sent');
+}
+
 void main() {
   group('Pluggable OtpProvider Tests', () {
     test('MockOtpDriver sends and validates bypass code 123456', () async {
@@ -71,6 +77,20 @@ void main() {
       expect(await vm.sendOtp('01711223344'), isTrue);
       expect(vm.step, 1);
       expect(vm.errorMessage, isNull);
+    });
+
+    test('demo OTP is offered only when the backend uses the mock provider', () async {
+      final vm = AuthViewModel();
+
+      vm.setOtpProvider(MockOtpDriver());
+      await vm.sendOtp('01711223344');
+      expect(vm.detectedOtp, '123456');
+      expect(await vm.verifyOtp(vm.detectedOtp!), isTrue);
+
+      vm.setOtpProvider(_RealGatewayOtpDriver());
+      await vm.sendOtp('01711223344');
+      expect(vm.step, 1);
+      expect(vm.detectedOtp, isNull);
     });
   });
 }

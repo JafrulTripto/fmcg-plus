@@ -1,4 +1,5 @@
 import 'package:flutter/foundation.dart';
+import '../../core/constants/app_constants.dart';
 import '../../data/models/auth_model.dart';
 import '../../data/services/auth_service.dart';
 import '../../data/services/notification_service.dart';
@@ -195,11 +196,9 @@ class AuthViewModel extends ChangeNotifier {
       _isLoading = false;
       _step = 1; // Move to OTP verification view
       _successMessage = res.message;
-      if (_authService.otpProvider.name == 'mock') {
-        _detectedOtp = '491823'; // Matches Stitch design mock SMS detection code
-      } else {
-        _detectedOtp = null;
-      }
+      // In mock mode no SMS is sent, so offer the demo code. Real gateways report
+      // their own provider name and never reach this.
+      _detectedOtp = res.provider == 'mock' ? AppConstants.demoOtp : null;
       notifyListeners();
       return true;
     } catch (e) {

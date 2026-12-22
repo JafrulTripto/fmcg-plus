@@ -37,6 +37,9 @@ class AppConstants {
     return 'http://localhost:8080/api/v1';
   }
 
+  // Code accepted by the backend's mock OTP provider (development only)
+  static const String demoOtp = '123456';
+
   // App Name & Defaults
   static const String appName = 'FMCG+';
   static const String defaultStoreId = 'store_default';
