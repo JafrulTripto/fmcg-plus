@@ -13,7 +13,9 @@ class AppConstants {
   static void setOverrideApiUrl(String? url) => _overrideApiUrl = url;
   static String? get overrideApiUrl => _overrideApiUrl;
 
-  static String get defaultHostApiUrl => 'http://192.168.0.114:8080/api/v1';
+  // 10.0.2.2 is the Android emulator's alias for the host machine. For a physical
+  // device, pass --dart-define=ANDROID_API_URL=http://<computer-ip>:8080/api/v1
+  static String get defaultHostApiUrl => 'http://10.0.2.2:8080/api/v1';
   static String get defaultApiBaseUrl => effectiveApiBaseUrl;
   static String get androidEmulatorApiBaseUrl => _configuredAndroidApiUrl.isNotEmpty 
       ? _configuredAndroidApiUrl 
