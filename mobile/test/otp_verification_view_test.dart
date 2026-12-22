@@ -62,6 +62,10 @@ void main() {
     expect(find.text('Voice Call'), findsOneWidget);
     expect(find.text('Verify & Continue'), findsOneWidget);
     expect(find.textContaining('+880 9612-000000'), findsOneWidget);
+
+    // 4. No SMS was detected, so no autofill code may be offered
+    expect(find.text('SMS Detected'), findsNothing);
+    expect(find.text('Tap to Fill'), findsNothing);
   });
 
   testWidgets('tap to fill populates OTP and triggers onVerify', (tester) async {

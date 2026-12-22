@@ -170,7 +170,7 @@ class _OtpVerificationViewState extends State<OtpVerificationView>
     final l10n = AppLocalizations.of(context);
     final isDark = Theme.of(context).brightness == Brightness.dark;
     final formattedPhone = _formatPhone(widget.phone);
-    final displayedOtpDetected = widget.detectedOtp ?? '491823';
+    final displayedOtpDetected = widget.detectedOtp ?? '';
 
     return Scaffold(
       backgroundColor: isDark ? AppConstants.canvasDark : const Color(0xFFFAF8FF),
