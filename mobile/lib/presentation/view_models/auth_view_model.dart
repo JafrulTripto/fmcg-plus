@@ -181,6 +181,15 @@ class AuthViewModel extends ChangeNotifier {
         return false;
       }
 
+      // Stay on the current step so the user can retry when no code was sent
+      if (!res.sent) {
+        _isLoading = false;
+        _successMessage = null;
+        _errorMessage = 'OTP পাঠানো সম্ভব হয়নি: ${res.message}';
+        notifyListeners();
+        return false;
+      }
+
       _phone = cleanPhone;
       _isPhoneAlreadyRegistered = false;
       _isLoading = false;

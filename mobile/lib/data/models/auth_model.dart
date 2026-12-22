@@ -132,11 +132,15 @@ class SendOtpResult {
   final String message;
   final bool isAlreadyRegistered;
 
+  /// False when the code could not be dispatched; [message] then holds the reason.
+  final bool sent;
+
   const SendOtpResult({
     this.sessionId,
     required this.provider,
     required this.message,
     this.isAlreadyRegistered = false,
+    this.sent = true,
   });
 
   factory SendOtpResult.fromJson(Map<String, dynamic> json) {

@@ -87,6 +87,7 @@ class FirebaseOtpDriver implements OtpProvider {
             completer.complete(SendOtpResult(
               provider: 'firebase',
               message: e.message ?? 'Firebase verification failed (${e.code})',
+              sent: false,
             ));
           }
         },
@@ -114,6 +115,7 @@ class FirebaseOtpDriver implements OtpProvider {
       return SendOtpResult(
         provider: 'firebase',
         message: 'Firebase error: $e',
+        sent: false,
       );
     }
   }
@@ -217,12 +219,14 @@ class BackendSmsOtpDriver implements OtpProvider {
         provider: data['provider'] as String? ?? 'nishchit',
         message: data['error'] as String? ?? 'Failed to send OTP SMS',
         isAlreadyRegistered: isAlreadyReg,
+        sent: false,
       );
     } catch (e) {
       debugPrint('[BackendSmsOtpDriver] sendOtp error: $e');
       return SendOtpResult(
         provider: 'nishchit',
         message: 'Network error connecting to OTP service: $e',
+        sent: false,
       );
     }
   }
