@@ -76,7 +76,7 @@ CREATE INDEX IF NOT EXISTS idx_master_category ON master_products(category_id);
 -- 2. User Authentication & Store Tenancy Layer
 CREATE TABLE IF NOT EXISTS users (
     id VARCHAR(36) PRIMARY KEY,
-    phone VARCHAR(50) UNIQUE NOT NULL,
+    phone VARCHAR(50) NOT NULL,
     name VARCHAR(255) NOT NULL,
     name_bn VARCHAR(255),
     password_hash VARCHAR(255) NOT NULL,
@@ -87,7 +87,7 @@ CREATE TABLE IF NOT EXISTS users (
     updated_at TIMESTAMPTZ DEFAULT NOW()
 );
 
-CREATE INDEX IF NOT EXISTS idx_users_phone ON users(phone);
+CREATE UNIQUE INDEX IF NOT EXISTS idx_users_phone ON users(phone);
 CREATE INDEX IF NOT EXISTS idx_users_role ON users(role);
 
 -- Store Operational Layer (Multi-tenant Dokan Shelf Inventory)
